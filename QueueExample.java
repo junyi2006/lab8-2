@@ -34,8 +34,8 @@ public class QueueExample {
         intQueue.enqueue(20);
         intQueue.enqueue(30);
 
-        System.out.println(intQueue.dequeue()); 
-        System.out.println(intQueue.dequeue());
+        System.out.println(intQueue.dequeue()); // 10
+        System.out.println(intQueue.dequeue()); // 20
 
         MyQueue<Person> personQueue = new MyQueue<>();
         personQueue.enqueue(new Person("Alice", 20));
