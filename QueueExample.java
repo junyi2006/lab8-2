@@ -1,35 +1,53 @@
+import java.util.LinkedList;
+
 class MyQueue<T> {
 
+    private LinkedList<T> list;
+
     public MyQueue() {
+        list = new LinkedList<>();
     }
 
     public void enqueue(T item) {
+        list.addLast(item);
     }
 
     public T dequeue() {
-        return queue.first();
-    }
-    
-    public boolean isEmpty() {
-        return queue.isEmpty();
+        if (list.isEmpty()) return null;
+        return list.removeFirst();
     }
 
-    // 返回队列中的元素数量
+    public boolean isEmpty() {
+        return list.isEmpty();
+    }
+
     public int size() {
-        return queue.size();
+        return list.size();
     }
 }
 
 public class QueueExample {
     public static void main(String[] args) {
+
         MyQueue<Integer> intQueue = new MyQueue<>();
-        //do some test if needed
+        intQueue.enqueue(10);
+        intQueue.enqueue(20);
+        intQueue.enqueue(30);
+
+        System.out.println(intQueue.dequeue()); 
+        System.out.println(intQueue.dequeue());
+
+        MyQueue<Person> personQueue = new MyQueue<>();
+        personQueue.enqueue(new Person("Alice", 20));
+        personQueue.enqueue(new Person("Bob", 25));
+
+        System.out.println(personQueue.dequeue());
     }
 }
 
-
-//我的Junit測試會測這個Object，這邊以下請不要修改
-//---------------------------------------------------------------------------------
+//------------------------------------------------------
+// 以下內容不能修改！！
+//------------------------------------------------------
 class Person {
     private String name;
     private int age;
@@ -44,4 +62,4 @@ class Person {
         return "Person{name='" + name + "', age=" + age + "}";
     }
 }
-//---------------------------------------------------------------------------------
+//------------------------------------------------------
